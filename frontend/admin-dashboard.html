@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2>Admin</h2>
+  <a href="admin-dashboard.html">Dashboard</a>
+  <a href="admin-admissions.html">Admissions</a>
+  <a href="admin-students.html">Students</a>
+  <a href="admin-teachers.html">Teachers</a>
+  <a href="index.html">Logout</a>
+</div>
+
+<!-- Main -->
+<div class="main">
+  <div class="header">
+    <h2>Admin Dashboard</h2>
+  </div>
+
+  <!-- Cards -->
+  <div class="cards">
+    <div class="card">
+      <h3 id="studentCount">0</h3>
+      <p>Total Students</p>
+    </div>
+
+    <div class="card">
+      <h3 id="teacherCount">0</h3>
+      <p>Total Teachers</p>
+    </div>
+
+    <div class="card">
+      <h3 id="admissionCount">0</h3>
+      <p>Pending Admissions</p>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="chart-card">
+    <h3>System Overview</h3>
+    <canvas id="adminChart"></canvas>
+  </div>
+</div>
+
+<script>
+async function loadCounts() {
+  try {
+    const students = await fetch("http://localhost:5000/api/students").then(r => r.json());
+    const teachers = await fetch("http://localhost:5000/api/teachers").then(r => r.json());
+    const admissions = await fetch("http://localhost:5000/api/admin/admissions").then(r => r.json());
+
+    const studentCount = students.length;
+    const teacherCount = teachers.length;
+    const admissionCount = admissions.length;
+
+    document.getElementById("studentCount").textContent = studentCount;
+    document.getElementById("teacherCount").textContent = teacherCount;
+    document.getElementById("admissionCount").textContent = admissionCount;
+
+    const ctx = document.getElementById("adminChart").getContext("2d");
+
+    new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: ["Students", "Teachers", "Admissions"],
+        datasets: [{
+          label: "School Data",
+          data: [studentCount, teacherCount, admissionCount],
+          backgroundColor: [
+            "#3498db",
+            "#2ecc71",
+            "#f39c12"
+          ]
+        }]
+      }
+    });
+
+  } catch (err) {
+    console.log("Error loading dashboard data");
+  }
+}
+
+loadCounts();
+</script>
+
+</body>
+</html>
+

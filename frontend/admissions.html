@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admissions | MySchool Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">MySchool</div>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="admissions.html">Admissions</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Admissions Open 2026</h1>
+  <p>Join MySchool for a brighter future</p>
+</div>
+
+<div class="steps">
+  <div class="step">
+    <h3>Step 1</h3>
+    <p>Fill the admission form</p>
+  </div>
+  <div class="step">
+    <h3>Step 2</h3>
+    <p>Submit documents</p>
+  </div>
+  <div class="step">
+    <h3>Step 3</h3>
+    <p>Confirmation & Enrollment</p>
+  </div>
+</div>
+
+<!-- Admission Form -->
+<section class="form-box">
+  <h2>Admission Form</h2>
+
+  <form id="admissionForm">
+    <input type="text" id="name" placeholder="Student Name" required>
+    <input type="text" id="fatherName" placeholder="Father Name" required>
+
+    <select id="class" required>
+      <option value="">Select Class</option>
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+      <option>5</option>
+      <option>6</option>
+      <option>7</option>
+      <option>8</option>
+      <option>9</option>
+      <option>10</option>
+      <option>11</option>
+      <option>12</option>
+    </select>
+
+    <input type="text" id="section" placeholder="Section" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="text" id="phone" placeholder="Phone" required>
+    <input type="password" id="password" placeholder="Password" required>
+
+    <button type="submit">Apply for Admission</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 MySchool Portal</p>
+</footer>
+
+<script>
+document.getElementById("admissionForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("name").value,
+    fatherName: document.getElementById("fatherName").value,
+    class: document.getElementById("class").value,
+    section: document.getElementById("section").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    password: document.getElementById("password").value
+  };
+
+  const res = await fetch("http://localhost:5000/api/admissions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  const result = await res.json();
+  alert(result.message || "Form submitted");
+});
+</script>
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin - Students</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="students-body">
+
+<div class="sidebar">
+  <h2>Admin</h2>
+  <a href="admin-dashboard.html">Dashboard</a>
+  <a href="admin-students.html">Students</a>
+  <a href="admin-teachers.html">Teachers</a>
+  <a href="admin-admissions.html">Admissions</a>
+</div>
+
+<div class="students-main">
+  <h2>Students List</h2>
+
+  <!-- Edit Box -->
+  <div class="form-box" id="editBox">
+    <h3>Edit Student</h3>
+
+    <input type="hidden" id="editId">
+
+    <input type="text" id="editName" placeholder="Name"><br><br>
+    <input type="email" id="editEmail" placeholder="Email"><br><br>
+    <input type="text" id="editClass" placeholder="Class"><br><br>
+    <input type="text" id="editSection" placeholder="Section"><br><br>
+
+    <button onclick="updateStudent()">Update</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Class</th>
+        <th>Section</th>
+        <th>Email</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+  </table>
+</div>
+
+<script>
+async function loadStudents() {
+  const res = await fetch("http://localhost:5000/api/students");
+  const students = await res.json();
+
+  const table = document.getElementById("studentTable");
+  table.innerHTML = "";
+
+  students.forEach(s => {
+    table.innerHTML += `
+      <tr>
+        <td>${s.name}</td>
+        <td>${s.class}</td>
+        <td>${s.section}</td>
+        <td>${s.email}</td>
+        <td>
+          <button class="edit" onclick='openEdit(${JSON.stringify(s)})'>Edit</button>
+          <button class="delete" onclick="deleteStudent('${s._id}')">Delete</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+function openEdit(student) {
+  document.getElementById("editBox").style.display = "block";
+
+  document.getElementById("editId").value = student._id;
+  document.getElementById("editName").value = student.name;
+  document.getElementById("editEmail").value = student.email;
+  document.getElementById("editClass").value = student.class;
+  document.getElementById("editSection").value = student.section;
+}
+
+async function updateStudent() {
+  const id = document.getElementById("editId").value;
+
+  const data = {
+    name: document.getElementById("editName").value,
+    email: document.getElementById("editEmail").value,
+    class: document.getElementById("editClass").value,
+    section: document.getElementById("editSection").value
+  };
+
+  const res = await fetch(`http://localhost:5000/api/students/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  });
+
+  const result = await res.json();
+  alert(result.message);
+  location.reload();
+}
+
+async function deleteStudent(id) {
+  if (!confirm("Delete this student?")) return;
+
+  await fetch(`http://localhost:5000/api/students/${id}`, {
+    method: "DELETE"
+  });
+
+  location.reload();
+}
+
+loadStudents();
+</script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,971 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f8;
+}
+
+nav {
+  background: #2c3e50;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  margin: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+header {
+  background: #3498db;
+  color: white;
+  padding: 60px;
+  text-align: center;
+}
+
+section {
+  padding: 40px;
+  text-align: center;
+}
+
+form {
+  background: white;
+  padding: 20px;
+  display: inline-block;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input, textarea {
+  width: 250px;
+  padding: 8px;
+  margin: 8px;
+}
+
+button {
+  background: #3498db;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2980b9;
+}
+
+footer {
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #e74c3c;
+}
+
+.nav-links a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+}
+
+/* Login dropdown */
+.login-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.buy-btn {
+  background: #f1c40f;
+  padding: 10px 15px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background: white;
+  min-width: 150px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: black;
+}
+
+.dropdown-content a:hover {
+  background: #f1f1f1;
+}
+
+.login-dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #5a6c75;
+  color: white;
+  padding: 60px;
+  flex-wrap: wrap;
+}
+
+.hero img {
+  width: 45%;
+  border-radius: 10px;
+  min-width: 300px;
+}
+
+.hero-text {
+  width: 45%;
+  min-width: 300px;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.hero-text button {
+  background: #e74c3c;
+  border: none;
+  padding: 12px 20px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Bottom Cards */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: -40px;
+  padding-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.card {
+  padding: 20px 40px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.red { background: #e74c3c; color: white; }
+.yellow { background: #f1c40f; color: black; }
+.white { background: #ecf0f1; color: black; }
+
+
+/* ================= ABOUT PAGE ================= */
+
+.about-body {
+  background: #f4f6f9;
+}
+
+/* Dark navbar for inner pages */
+.inner-nav {
+  background: #1e2a38;
+  padding: 15px 40px;
+}
+
+.inner-nav a {
+  color: white;
+  margin: 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* About Section */
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  gap: 40px;
+  flex-wrap: wrap;
+  background: white;
+}
+
+.about-img img {
+  width: 400px;
+  border-radius: 10px;
+}
+
+.about-text {
+  max-width: 500px;
+}
+
+.about-text h1 {
+  color: #1e2a38;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  line-height: 1.6;
+  color: #555;
+}
+
+/* Info Cards */
+.info-section {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px;
+  flex-wrap: wrap;
+}
+
+.info-card {
+  background: white;
+  padding: 25px;
+  width: 250px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.info-card h3 {
+  color: #3498db;
+}
+
+/* Footer */
+footer {
+  background: #1e2a38;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+}
+
+
+/* ================= ADMISSIONS PAGE ================= */
+
+.admission-body {
+  background: #f4f6f9;
+}
+
+/* Top navbar (light) */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.top-nav a {
+  text-decoration: none;
+  margin: 0 15px;
+  color: black;
+  font-weight: bold;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #e74c3c;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(to right, #3498db, #2980b9);
+  color: white;
+  padding: 60px;
+  text-align: center;
+}
+
+/* Steps */
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px;
+  flex-wrap: wrap;
+}
+
+.step {
+  background: white;
+  width: 250px;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Form */
+.form-box {
+  background: white;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.form-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-box input,
+.form-box select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.form-box button {
+  width: 100%;
+  padding: 12px;
+  background: #3498db;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.form-box button:hover {
+  background: #2980b9;
+}
+
+
+/* ================= CONTACT PAGE ================= */
+
+.contact-body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+/* Dark navbar */
+.dark-nav {
+  background: #2c3e50;
+  padding: 15px;
+}
+
+.dark-nav a {
+  color: white;
+  margin: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Contact section */
+.contact-section {
+  padding: 40px;
+  text-align: center;
+}
+
+.contact-section input,
+.contact-section textarea {
+  width: 250px;
+  padding: 8px;
+  margin: 5px;
+  border: 1px solid #ccc;
+}
+
+.contact-section button {
+  padding: 10px 20px;
+  background: #3498db;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.contact-section button:hover {
+  background: #2980b9;
+}
+
+
+/* ================= LOGIN PAGES ================= */
+
+.login-body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-box {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 300px;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  background: #3498db;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  background: #2980b9;
+}
+
+#message {
+  color: red;
+  margin-top: 10px;
+}
+
+
+/* ================= ADMIN DASHBOARD ================= */
+
+.dashboard-body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  background: #f4f6f9;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  height: 100vh;
+  background: #2c3e50;
+  color: white;
+  padding-top: 20px;
+  position: fixed;
+}
+
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sidebar a {
+  display: block;
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  background: #34495e;
+}
+
+/* Main area */
+.main {
+  margin-left: 220px;
+  padding: 20px;
+  width: 100%;
+}
+
+.header {
+  background: white;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  width: 200px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 28px;
+  color: #3498db;
+}
+
+.chart-card {
+  background: white;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* ================= ADMIN STUDENTS ================= */
+
+.students-body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  background: #f4f6f9;
+}
+
+/* reuse sidebar from dashboard */
+.students-main {
+  margin-left: 220px;
+  padding: 20px;
+  width: 100%;
+}
+
+/* Table */
+.students-main table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.students-main th,
+.students-main td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.students-main th {
+  background: #3498db;
+  color: white;
+}
+
+/* Buttons */
+.students-main button {
+  padding: 5px 10px;
+  margin: 2px;
+  border: none;
+  cursor: pointer;
+}
+
+.students-main .edit {
+  background: orange;
+  color: white;
+}
+
+.students-main .delete {
+  background: red;
+  color: white;
+}
+
+/* Edit form box */
+.form-box {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  display: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* ================= ADMIN TEACHERS ================= */
+
+.teachers-body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  background: #f4f6f9;
+}
+
+.teachers-main {
+  margin-left: 220px;
+  padding: 20px;
+  width: 100%;
+}
+
+/* Table */
+.teachers-main table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.teachers-main th,
+.teachers-main td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.teachers-main th {
+  background: #3498db;
+  color: white;
+}
+
+/* Buttons */
+.teachers-main button {
+  padding: 5px 10px;
+  margin: 2px;
+  border: none;
+  cursor: pointer;
+}
+
+.teachers-main .edit {
+  background: orange;
+  color: white;
+}
+
+.teachers-main .delete {
+  background: red;
+  color: white;
+}
+
+
+/* ================= ADMIN ADMISSIONS ================= */
+
+.admin-admissions-body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  background: #f4f6f9;
+}
+
+.admin-admissions-main {
+  margin-left: 220px;
+  padding: 20px;
+  width: 100%;
+}
+
+/* Table */
+.admin-admissions-main table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.admin-admissions-main th,
+.admin-admissions-main td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.admin-admissions-main th {
+  background: #3498db;
+  color: white;
+}
+
+/* Approve button */
+.admin-admissions-main button {
+  padding: 6px 12px;
+  background: green;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.admin-admissions-main button:hover {
+  background: darkgreen;
+}
+
+
+/* ================= TEACHER DASHBOARD ================= */
+
+.teacher-body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+}
+
+.teacher-main {
+  margin-left: 220px;
+  padding: 20px;
+  width: 100%;
+  background: #f4f6f9;
+  min-height: 100vh;
+}
+
+.teacher-header {
+  background: white;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.teacher-cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.teacher-card {
+  background: white;
+  padding: 20px;
+  width: 200px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.teacher-card h3 {
+  margin-bottom: 10px;
+}
+
+.teacher-card button {
+  padding: 8px 15px;
+  border: none;
+  background: #3498db;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.teacher-card button:hover {
+  background: #2980b9;
+}
+
+
+/* ================= TEACHER ATTENDANCE ================= */
+
+.teacher-attendance-body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  background: #f4f6f9;
+}
+
+.teacher-attendance-main {
+  margin-left: 220px;
+  padding: 20px;
+  width: 100%;
+}
+
+/* Cards */
+.attendance-card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+/* Table */
+.attendance-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.attendance-card th,
+.attendance-card td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+.attendance-card th {
+  background: #3498db;
+  color: white;
+}
+
+/* Inputs */
+.attendance-card select,
+.attendance-card button {
+  padding: 8px;
+  margin-top: 10px;
+}
+
+.attendance-card button {
+  background: #3498db;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.attendance-card button:hover {
+  background: #2980b9;
+}
+
+
+/* ================= TEACHER ASSIGNMENTS ================= */
+
+.teacher-assignment-body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  background: #f4f6f9;
+}
+
+.teacher-assignment-main {
+  margin-left: 220px;
+  padding: 20px;
+  width: 100%;
+}
+
+/* Cards */
+.assignment-card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+/* Inputs */
+.assignment-card input,
+.assignment-card textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Button */
+.assignment-card button {
+  padding: 10px 20px;
+  background: #3498db;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.assignment-card button:hover {
+  background: #2980b9;
+}
+
+/* Table */
+.assignment-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.assignment-card th,
+.assignment-card td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+.assignment-card th {
+  background: #3498db;
+  color: white;
+}
+
+
+/* ================= STUDENT DASHBOARD ================= */
+
+.student-body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+}
+
+.student-main {
+  margin-left: 220px;
+  padding: 20px;
+  width: 100%;
+  background: #f4f6f9;
+  min-height: 100vh;
+}
+
+.student-header {
+  background: white;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.student-cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.student-card {
+  background: white;
+  padding: 20px;
+  width: 220px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Sections */
+.section {
+  display: none;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Tables */
+.section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.section th,
+.section td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+.section th {
+  background: #3498db;
+  color: white;
+}

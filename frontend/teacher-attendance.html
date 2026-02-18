@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teacher Attendance</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="teacher-attendance-body">
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2>Teacher</h2>
+  <a href="teacher-dashboard.html">Dashboard</a>
+  <a href="teacher-attendance.html">Attendance</a>
+  <a href="teacher-assignment.html">Assignments</a>
+  <a href="index.html">Logout</a>
+</div>
+
+<!-- Main -->
+<div class="teacher-attendance-main">
+
+  <div class="attendance-card">
+    <h2>Mark Attendance</h2>
+
+    <label>Student:</label>
+    <select id="studentSelect"></select>
+
+    <br>
+
+    <label>Status:</label>
+    <select id="status">
+      <option value="Present">Present</option>
+      <option value="Absent">Absent</option>
+    </select>
+
+    <br>
+    <button onclick="markAttendance()">Mark Attendance</button>
+  </div>
+
+  <div class="attendance-card">
+    <h2>Student List</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Class</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+async function loadStudents() {
+  const res = await fetch("http://localhost:5000/api/students");
+  const data = await res.json();
+
+  const select = document.getElementById("studentSelect");
+  const table = document.getElementById("studentTable");
+
+  select.innerHTML = "";
+  table.innerHTML = "";
+
+  data.forEach(student => {
+    const option = document.createElement("option");
+    option.value = student._id;
+    option.textContent = student.name;
+    select.appendChild(option);
+
+    table.innerHTML += `
+      <tr>
+        <td>${student.name}</td>
+        <td>${student.email}</td>
+        <td>${student.class}</td>
+      </tr>
+    `;
+  });
+}
+
+async function markAttendance() {
+  const studentId = document.getElementById("studentSelect").value;
+  const status = document.getElementById("status").value;
+
+  await fetch("http://localhost:5000/api/attendance", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      studentId,
+      date: new Date().toISOString().split("T")[0],
+      status
+    })
+  });
+
+  alert("Attendance marked");
+}
+
+loadStudents();
+</script>
+
+</body>
+</html>
+

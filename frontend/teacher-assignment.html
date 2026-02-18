@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teacher Assignments</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="teacher-assignment-body">
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2>Teacher</h2>
+  <a href="teacher-dashboard.html">Dashboard</a>
+  <a href="teacher-attendance.html">Attendance</a>
+  <a href="teacher-assignment.html">Assignments</a>
+  <a href="index.html">Logout</a>
+</div>
+
+<!-- Main -->
+<div class="teacher-assignment-main">
+
+  <!-- Add Assignment Card -->
+  <div class="assignment-card">
+    <h2>Add Assignment</h2>
+
+    <input type="text" id="title" placeholder="Title">
+    <textarea id="description" placeholder="Description"></textarea>
+    <input type="date" id="dueDate">
+    <input type="text" id="class" placeholder="Class">
+    <input type="text" id="subject" placeholder="Subject">
+
+    <button onclick="addAssignment()">Add Assignment</button>
+  </div>
+
+  <!-- Assignment List -->
+  <div class="assignment-card">
+    <h2>Assignment List</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Class</th>
+          <th>Subject</th>
+          <th>Due Date</th>
+        </tr>
+      </thead>
+      <tbody id="assignmentTable"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+async function addAssignment() {
+  const title = document.getElementById("title").value;
+  const description = document.getElementById("description").value;
+  const dueDate = document.getElementById("dueDate").value;
+  const className = document.getElementById("class").value;
+  const subject = document.getElementById("subject").value;
+
+  await fetch("http://localhost:5000/api/assignments", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      title,
+      description,
+      dueDate,
+      class: className,
+      subject
+    })
+  });
+
+  alert("Assignment added");
+  loadAssignments();
+}
+
+async function loadAssignments() {
+  const res = await fetch("http://localhost:5000/api/assignments");
+  const data = await res.json();
+
+  const table = document.getElementById("assignmentTable");
+  table.innerHTML = "";
+
+  data.forEach(item => {
+    table.innerHTML += `
+      <tr>
+        <td>${item.title}</td>
+        <td>${item.class}</td>
+        <td>${item.subject}</td>
+        <td>${item.dueDate}</td>
+      </tr>
+    `;
+  });
+}
+
+loadAssignments();
+</script>
+
+</body>
+</html>
+
+
